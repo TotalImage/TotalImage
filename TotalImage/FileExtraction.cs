@@ -150,7 +150,6 @@ public static class FileExtraction
                 using (var destStream = new FileStream(path, FileMode.Create))
                 using (var fileStream = file.GetStream())
                 {
-                    fileStream.Position = 0; // reset position to zero because CopyTo will only go from current position
                     await fileStream.CopyToAsync(destStream, cancellationToken);
                 }
 

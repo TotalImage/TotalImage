@@ -51,10 +51,7 @@ public abstract class DirectoryEntry
         {
             long clusterHeapOffset = (long)fileSystem.BootSector.ClusterHeapOffset * fileSystem.BytesPerSector;
             long clusterOffset = clusterHeapOffset + ((long)FirstCluster - 2) * fileSystem.BytesPerCluster;
-            return new PartialStream(fileSystem.GetStream(), clusterOffset, checked((long)length))
-            {
-                Position = 0
-            };
+            return new PartialStream(fileSystem.GetStream(), clusterOffset, checked((long)length));
         }
         else
         {
@@ -110,17 +107,10 @@ public abstract class DirectoryEntry
                 yield break;
             }
 
-            var position = stream.Position;
-
             if ((entry = Parse(buffer)) is not null)
             {
                 yield return entry;
             }
-
-            // PartialStream is stupid and we have no guarantee the stream
-            // will remain at the same position we left it on before
-            // the `yield return`
-            stream.Position = position;
         }
         while (buffer[0] != (byte)DirectoryEntryType.EndOfDirectory);
     }
